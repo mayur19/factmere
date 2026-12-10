@@ -1,0 +1,17 @@
+{
+  "name": "factmere-explorer",
+  "version": "0.1.0",
+  "description": "Browser explorer for Factmere.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p web/tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

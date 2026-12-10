@@ -23,6 +23,7 @@ pub mod gen;
 pub mod json;
 pub mod reference;
 pub mod runner;
+pub mod server;
 pub mod syntax;
 
 pub use error::{Error, Result};
