@@ -16,8 +16,10 @@
 
 pub mod check;
 pub mod db;
+pub mod engine;
 pub mod error;
 pub mod json;
+pub mod reference;
 pub mod syntax;
 
 pub use error::{Error, Result};
