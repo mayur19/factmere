@@ -1,0 +1,10 @@
+// Reachability with source and edge changes.
+.decl edge(a: u64, b: u64)
+.decl source(a: u64)
+.decl reach(a: u64)
+.input edge, source
+.output reach
+source(1).
+edge(1, 2). edge(2, 3). edge(3, 4). edge(5, 6).
+reach(X) :- source(X).
+reach(Y) :- reach(X), edge(X, Y).

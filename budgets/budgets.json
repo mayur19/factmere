@@ -1,0 +1,19 @@
+{
+  "profile": "full",
+  "machine": "4 cores, 16 GB RAM, no GPU, Linux",
+  "notes": "Limits apply to the incremental evaluator at the full profile (10M-edge graphs, 10M points-to facts, 10M containment edges, 50 batches of 1,000 changes). Any other run is NOT ELIGIBLE.",
+  "budgets": [
+    {"id": "B01", "metric": "initial_seconds", "workload": "reach", "limit": 6.0, "task": "FM-1501", "desc": "First fixpoint of reach + unreached over 10M edges"},
+    {"id": "B02", "metric": "initial_seconds", "workload": "pointsto", "limit": 25.0, "task": "FM-1502", "desc": "First fixpoint of points-to over 10M input facts"},
+    {"id": "B03", "metric": "initial_seconds", "workload": "bom", "limit": 15.0, "task": "FM-1503", "desc": "First fixpoint of uses/leaf/orphan over 10M containment edges"},
+    {"id": "B04", "metric": "batch_p99_ms", "workload": "reach", "limit": 40.0, "task": "FM-1504", "desc": "p99 latency of a 1,000-change batch (60% inserts) on reach"},
+    {"id": "B05", "metric": "batch_p99_ms", "workload": "pointsto", "limit": 150.0, "task": "FM-1505", "desc": "p99 latency of a 1,000-change batch (60% inserts) on points-to"},
+    {"id": "B06", "metric": "batch_p99_ms", "workload": "bom", "limit": 80.0, "task": "FM-1506", "desc": "p99 latency of a 1,000-change batch (60% inserts) on bom"},
+    {"id": "B07", "metric": "batch_p99_ms", "workload": "reach", "insert_ratio": 0.1, "limit": 60.0, "task": "FM-1507", "desc": "p99 latency of a delete-heavy batch (90% deletes) on reach"},
+    {"id": "B08", "metric": "batch_p99_ms", "workload": "pointsto", "insert_ratio": 0.1, "limit": 250.0, "task": "FM-1508", "desc": "p99 latency of a delete-heavy batch (90% deletes) on points-to"},
+    {"id": "B09", "metric": "peak_rss_gb", "limit": 12.0, "task": "FM-1509", "desc": "Peak resident memory across the three full workloads"},
+    {"id": "B10", "metric": "speedup", "workload": "pointsto", "direction": "min", "limit": 2.5, "task": "FM-1510", "desc": "Initial fixpoint speed-up from 1 to 4 worker threads"},
+    {"id": "B11", "metric": "generate_seconds", "workload": "reach", "limit": 2.5, "task": "FM-1511", "desc": "Generating the full reach workload (10M edges)"},
+    {"id": "B12", "metric": "check_ms", "limit": 60.0, "task": "FM-1512", "desc": "Parsing and checking a generated 50,000-rule program"}
+  ]
+}

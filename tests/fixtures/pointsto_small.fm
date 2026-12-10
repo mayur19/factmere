@@ -1,0 +1,13 @@
+// Points-to: a store through a copied pointer, then a load.
+.decl addr_of(p: u64, o: u64)
+.decl copy(p: u64, q: u64)
+.decl load(p: u64, q: u64)
+.decl store(p: u64, q: u64)
+.decl pts(p: u64, o: u64)
+.input addr_of, copy, load, store
+.output pts
+addr_of(1, 100). addr_of(2, 101). copy(3, 1). store(3, 2). load(4, 1).
+pts(P, O) :- addr_of(P, O).
+pts(P, O) :- copy(P, Q), pts(Q, O).
+pts(P, O) :- load(P, Q), pts(Q, R), pts(R, O).
+pts(R, O) :- store(P, Q), pts(P, R), pts(Q, O).

@@ -1,0 +1,9 @@
+// Comparisons between bound variables and constants.
+.decl v(a: u64)
+.decl lt(a: u64, b: u64)
+.decl mid(a: u64)
+.input v
+.output lt, mid
+v(1). v(5). v(9).
+lt(X, Y) :- v(X), v(Y), X < Y.
+mid(Y) :- lt(X, Y), lt(Y, Z), X != Z, Y >= 2, Y <= 8.

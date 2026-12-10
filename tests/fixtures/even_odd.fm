@@ -1,0 +1,12 @@
+// Mutual recursion: nodes at even and odd distance from the start.
+.decl e(a: u64, b: u64)
+.decl start(a: u64)
+.decl even(a: u64)
+.decl odd(a: u64)
+.input e, start
+.output even, odd
+start(0).
+e(0, 1). e(1, 2). e(2, 3).
+even(X) :- start(X).
+odd(Y) :- even(X), e(X, Y).
+even(Y) :- odd(X), e(X, Y).

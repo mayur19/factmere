@@ -1,0 +1,8 @@
+// Same generation: siblings, then cousins through recursion.
+.decl par(c: u64, p: u64)
+.decl sg(a: u64, b: u64)
+.input par
+.output sg
+par(2, 1). par(3, 1). par(4, 2). par(5, 3).
+sg(X, Y) :- par(X, P), par(Y, P), X != Y.
+sg(X, Y) :- par(X, A), sg(A, B), par(Y, B).

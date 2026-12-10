@@ -1,0 +1,14 @@
+// Negation over a recursive relation.
+.decl node(a: u64)
+.decl edge(a: u64, b: u64)
+.decl root(a: u64)
+.decl reach(a: u64)
+.decl island(a: u64)
+.input node, edge, root
+.output reach, island
+node(1). node(2). node(3). node(4). node(5).
+root(1).
+edge(1, 2). edge(2, 3). edge(4, 5).
+reach(X) :- root(X).
+reach(Y) :- reach(X), edge(X, Y).
+island(X) :- node(X), !reach(X).

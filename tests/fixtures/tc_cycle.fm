@@ -1,0 +1,9 @@
+// Transitive closure; deleting an edge must remove facts that were only
+// supported through the cycle it breaks.
+.decl e(a: u64, b: u64)
+.decl tc(a: u64, b: u64)
+.input e
+.output tc
+e(1, 2). e(2, 3). e(3, 1). e(3, 4).
+tc(X, Y) :- e(X, Y).
+tc(X, Z) :- tc(X, Y), e(Y, Z).

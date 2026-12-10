@@ -14,12 +14,15 @@
 //! * `json`      – the small JSON reader/writer used by the runners
 //! * `server`    – local HTTP server for the explorer
 
+pub mod bench;
 pub mod check;
 pub mod db;
 pub mod engine;
 pub mod error;
+pub mod gen;
 pub mod json;
 pub mod reference;
+pub mod runner;
 pub mod syntax;
 
 pub use error::{Error, Result};

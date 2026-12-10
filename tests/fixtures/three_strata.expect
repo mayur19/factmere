@@ -1,0 +1,13 @@
+@initial
+good(1)
+good(4)
+lost(2)
+@step -bad(2) +flag(2)
+good(1)
+good(2)
+good(4)
+@step +bad(1) -flag(3)
+good(2)
+good(4)
+lost(1)
+lost(3)

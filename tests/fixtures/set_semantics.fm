@@ -1,0 +1,9 @@
+// Batches apply in order with set semantics: deleting an absent fact or
+// inserting a present one changes nothing.
+.decl e(a: u64, b: u64)
+.decl r(a: u64, b: u64)
+.input e
+.output r
+e(1, 2).
+r(X, Y) :- e(X, Y).
+r(X, Z) :- r(X, Y), e(Y, Z).

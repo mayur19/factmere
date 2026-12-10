@@ -1,0 +1,15 @@
+// Negation stacked across three strata.
+.decl n(a: u64)
+.decl bad(a: u64)
+.decl flag(a: u64)
+.decl good(a: u64)
+.decl rescued(a: u64)
+.decl lost(a: u64)
+.input n, bad, flag
+.output good, lost
+n(1). n(2). n(3). n(4).
+bad(2). bad(3).
+flag(3).
+good(X) :- n(X), !bad(X).
+rescued(X) :- bad(X), flag(X).
+lost(X) :- n(X), !good(X), !rescued(X).

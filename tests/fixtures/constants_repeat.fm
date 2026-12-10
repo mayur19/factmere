@@ -1,0 +1,12 @@
+// Constants in bodies and heads, repeated variables, wildcards.
+.decl e(a: u64, b: u64)
+.decl selfloop(a: u64)
+.decl from_ten(a: u64)
+.decl tagged(a: u64, t: u64)
+.input e
+.output selfloop, from_ten, tagged
+e(10, 11). e(11, 11). e(12, 10). e(13, 13).
+selfloop(X) :- e(X, X).
+from_ten(Y) :- e(10, Y).
+from_ten(Z) :- from_ten(Y), e(Y, Z).
+tagged(X, 7) :- e(X, _), X > 11.

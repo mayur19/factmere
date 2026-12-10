@@ -1,0 +1,10 @@
+// sym columns: strings are interned; steps may introduce new strings.
+.decl reports_to(e: sym, m: sym)
+.decl chain(e: sym, m: sym)
+.decl peer(a: sym, b: sym)
+.input reports_to
+.output chain, peer
+reports_to("ana", "bo"). reports_to("bo", "cy"). reports_to("dee", "bo").
+chain(E, M) :- reports_to(E, M).
+chain(E, M) :- chain(E, X), reports_to(X, M).
+peer(A, B) :- reports_to(A, M), reports_to(B, M), A != B.
